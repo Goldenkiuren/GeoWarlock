@@ -1,0 +1,8 @@
+{
+  "kampala.jpg": { "city": "kampala" },
+  "london.jpg": { "city": "london" },
+  "melbourne.jpg": { "city": "melbourne" },
+  "porto-alegre.jpg": { "name": "Porto Alegre", "lat": -30.03, "lon": -51.23 },
+  "saopaulo.jpg": { "city": "saopaulo" },
+  "tokyo.jpg": { "city": "tokyo" }
+}

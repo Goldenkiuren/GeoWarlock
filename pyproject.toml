@@ -1,18 +1,46 @@
 [project]
 name = "geowarlock"
-version = "0.1.0"
-description = "Geolocalização com modelos ViT16 e DinoV2"
-authors = [{name = "Augusto Mattei Grohmann"}, {name = "Angelo Fernandes Oliveira"}]
+version = "1.0.0"
+description = "Guess the city a street photo was taken in, with ViT-B/16 and DINOv2"
+authors = [{ name = "Augusto Mattei Grohmann" }]
 readme = "README.md"
-requires-python = ">=3.10,<3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
 dependencies = [
-    "torch",
-    "torchvision",
-    "numpy<2",
+    "torch>=2.1",
+    "torchvision>=0.16",
+    "numpy",
     "pandas",
     "scikit-learn",
     "pillow",
-    "tqdm>=4.67.1",
-    "xformers>=0.0.22",
-    "customtkinter>=5.2.2",
+    "tqdm",
 ]
+
+[project.scripts]
+geowarlock-web = "geowarlock.web.server:main"
+geowarlock-predict = "geowarlock.predict:main"
+geowarlock-eval = "geowarlock.evaluate:main"
+geowarlock-train = "geowarlock.train:main"
+geowarlock-add-cities = "geowarlock.custom:main"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/geowarlock"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B", "UP", "I"]
+ignore = ["B905"]

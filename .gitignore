@@ -1,3 +1,10 @@
+# GeoWarlock: MSLS dataset (~57 GB), training output, model weights (release assets)
+data/
+checkpoints/
+*.pth
+# Models people train with geowarlock-add-cities
+custom_models/
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[cod]
@@ -64,9 +71,6 @@ db.sqlite3-journal
 # Flask stuff:
 instance/
 .webassets-cache
-best_models/
-data/
-urls/
 # Scrapy stuff:
 .scrapy
 

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GeoWarlock</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main id="app">
+    <header class="masthead">
+      <canvas class="pixel-title" data-text="GEOWARLOCK" data-scale="5"></canvas>
+      <canvas class="pixel-title" id="subtitle" data-text="WHICH CITY IS THIS?" data-scale="2" data-color="#ffd25e"></canvas>
+    </header>
+
+    <section id="error-screen" class="screen" hidden>
+      <p class="lead" id="error-text">Can't reach the GeoWarlock server.</p>
+      <p class="note" id="error-hint">Start it with <code>python -m geowarlock.web</code> and reload this page.</p>
+    </section>
+
+    <section id="main-screen" class="window" hidden>
+      <header class="titlebar">
+        <span id="titlebar-text">geowarlock: 3 models, 28 cities</span>
+        <span class="titlebar-right">
+          <span class="device" id="device"></span>
+          <span class="lang-switch" id="lang-switch" role="group" aria-label="Language">
+            <button type="button" data-lang="en">EN</button><button type="button" data-lang="pt">PT</button>
+          </span>
+        </span>
+      </header>
+
+      <nav class="tabs" id="tabs" role="tablist">
+        <button type="button" role="tab" data-view="guess" aria-selected="true" aria-controls="view-guess">Guess a photo</button>
+        <button type="button" role="tab" data-view="batch" aria-selected="false" aria-controls="view-batch" tabindex="-1">Test a batch</button>
+        <button type="button" role="tab" data-view="teach" aria-selected="false" aria-controls="view-teach" tabindex="-1">Teach a city</button>
+      </nav>
+
+      <div class="body view" id="view-guess" role="tabpanel">
+        <div class="photo-column">
+          <div class="photo-frame">
+            <label class="drop-zone" id="drop-zone" tabindex="0">
+              <input id="file-input" type="file" accept="image/*" hidden>
+              <img id="preview" alt="" hidden>
+              <span class="drop-text" id="drop-text">Drop a street photo here
+or click to pick one</span>
+            </label>
+            <canvas class="heat" id="heat" hidden></canvas>
+            <div class="photo-tools" id="photo-tools" hidden>
+              <span class="explain-models" id="explain-models" role="group" hidden></span>
+              <button type="button" class="pixel-button tool" id="explain-toggle" aria-pressed="false">Where it looked</button>
+            </div>
+            <p class="heat-caption" id="heat-caption" hidden></p>
+          </div>
+          <p class="label" id="examples-label">Or try one of these:</p>
+          <div class="examples" id="examples"></div>
+        </div>
+
+        <div class="results-column">
+          <p class="verdict" id="verdict" aria-live="polite"></p>
+          <div class="truth" id="truth" aria-live="polite" hidden></div>
+          <div class="cards" id="cards"></div>
+        </div>
+
+        <div class="map-panel">
+          <p class="label" id="map-label">Rings: each model's first guess. Gold star: where the photo was taken.</p>
+          <canvas id="map" aria-label="Map of the 28 cities with each model's first guess marked"></canvas>
+          <ul class="legend" id="legend"></ul>
+        </div>
+      </div>
+
+      <div class="body view batch-view" id="view-batch" role="tabpanel" hidden>
+        <div class="batch-left">
+          <div class="drop-row">
+            <label class="drop-zone compact" id="batch-drop" tabindex="0">
+              <input id="batch-input" type="file" accept="image/*" multiple hidden>
+              <span class="drop-text" id="batch-drop-text"></span>
+            </label>
+            <button type="button" class="pixel-button" id="batch-folder"></button>
+            <input id="batch-folder-input" type="file" webkitdirectory multiple hidden>
+          </div>
+          <p class="label" id="batch-hint"></p>
+          <div class="progress" id="batch-progress" hidden><span></span><em></em></div>
+          <div class="photo-list" id="batch-list"></div>
+        </div>
+        <div class="batch-right">
+          <p class="verdict" id="batch-verdict" aria-live="polite"></p>
+          <div class="cards" id="batch-scores"></div>
+          <p class="label" id="batch-notes"></p>
+        </div>
+      </div>
+
+      <div class="body view teach-view" id="view-teach" role="tabpanel" hidden>
+        <div class="teach-left">
+          <p class="teach-intro" id="teach-intro"></p>
+          <label class="drop-zone compact" id="teach-drop" tabindex="0">
+            <input id="teach-input" type="file" webkitdirectory multiple hidden>
+            <span class="drop-text" id="teach-drop-text"></span>
+          </label>
+          <div class="progress" id="teach-progress" hidden><span></span><em></em></div>
+          <p class="verdict error" id="teach-message" hidden></p>
+          <div class="teach-cities" id="teach-cities"></div>
+        </div>
+        <div class="teach-right">
+          <p class="label" id="teach-map-label"></p>
+          <canvas id="teach-map"></canvas>
+          <div class="teach-train">
+            <label class="teach-name"><span id="teach-name-label"></span><input id="teach-name" maxlength="40" autocomplete="off"></label>
+            <button type="button" class="pixel-button primary" id="teach-train" disabled></button>
+          </div>
+          <div class="teach-result" id="teach-result" hidden></div>
+          <p class="label" id="teach-yours-label"></p>
+          <ul class="your-models" id="teach-yours"></ul>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
