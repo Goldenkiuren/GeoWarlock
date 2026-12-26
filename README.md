@@ -1,5 +1,7 @@
 # GeoWarlock
 
+*[Leia em português](README.pt-BR.md)*
+
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/PyTorch-ViT%20%2B%20DINOv2-EE4C2C?logo=pytorch&logoColor=white)](#how-it-works)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
